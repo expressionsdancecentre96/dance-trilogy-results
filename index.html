@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dance Trilogy | 26-27 Competition Results</title>
+  <style>
+    :root {
+      --dt-red: #b91c1c;
+      --dt-red-dark: #7f1d1d;
+      --dt-black: #111827;
+      --dt-slate: #1f2937;
+      --dt-silver: #e5e7eb;
+      --dt-bg: #f3f4f6;
+      --dt-card: #ffffff;
+      --dt-text: #111827;
+      --dt-muted: #4b5563;
+      --dt-accent-bg: #fef2f2;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--dt-bg);
+      color: var(--dt-text);
+      line-height: 1.45;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      background: linear-gradient(135deg, var(--dt-black) 0%, #1e1b1e 60%, var(--dt-red-dark) 100%);
+      color: #fff;
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 3px solid var(--dt-red);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .brand span {
+      font-size: 0.85rem;
+      color: #d1d5db;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.15s;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.2); }
+    .nav-btn.active {
+      background: var(--dt-red);
+      border-color: #ef4444;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+    }
+
+    /* Sync Bar */
+    .sync-bar {
+      background: #fff;
+      border: 1px solid var(--dt-silver);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .sync-status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #9ca3af;
+    }
+    .dot.connected { background: #16a34a; }
+    .dot.syncing { background: #eab308; }
+
+    /* Cards & Forms */
+    .card {
+      background: var(--dt-card);
+      border-radius: 10px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid #e5e7eb;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--dt-bg);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .card-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--dt-black);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--dt-slate);
+      margin-bottom: 0.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--dt-red);
+      box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.15);
+    }
+    select option:disabled {
+      color: #9ca3af;
+      background: #f3f4f6;
+    }
+
+    /* Read-only Auto-Calculated Tier Pill */
+    .tier-display-box {
+      width: 100%;
+      padding: 0.52rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #f8fafc;
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--dt-slate);
+    }
+    .tier-display-box.has-tier {
+      background: #111827;
+      color: #fff;
+      border-color: #111827;
+    }
+
+    /* Checkboxes & Conditional Boxes */
+    .check-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      background: #f8fafc;
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--dt-red);
+      cursor: pointer;
+    }
+    .conditional-box {
+      margin-left: 1.6rem;
+      margin-top: 0.4rem;
+      padding: 0.75rem;
+      background: #fff;
+      border-left: 3px solid var(--dt-red);
+      border-radius: 4px;
+      display: none;
+    }
+    .conditional-box.visible { display: block; }
+
+    .judge-award-row {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 0.6rem 1.1rem;
+      border-radius: 6px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .btn-primary { background: var(--dt-red); color: #fff; }
+    .btn-primary:hover { background: var(--dt-red-dark); }
+    .btn-dark { background: var(--dt-black); color: #fff; }
+    .btn-dark:hover { background: #374151; }
+    .btn-outline { background: #fff; border: 1px solid #cbd5e1; color: var(--dt-slate); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-sm { padding: 0.35rem 0.65rem; font-size: 0.8rem; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin: 1px 2px;
+    }
+    .badge-tier { background: #111827; color: #fff; }
+    .badge-pac { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+    .badge-judge { background: #ede9fe; color: #5b21b6; border: 1px solid #8b5cf6; }
+    .badge-overall { background: #fee2e2; color: #991b1b; border: 1px solid #ef4444; }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    th {
+      background: #f8fafc;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--dt-muted);
+    }
+    tr:hover td { background: #fafafa; }
+
+    /* Views */
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    /* Styled Report Output - Compact Single-Page Friendly Design */
+    .report-sheet {
+      background: #fff;
+      padding: 1.25rem;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+    }
+    .report-banner {
+      background: linear-gradient(135deg, #111827 0%, #7f1d1d 100%);
+      color: #fff;
+      padding: 0.75rem 1.1rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .report-banner h1 { margin: 0; font-size: 1.2rem; letter-spacing: 0.5px; }
+    .report-banner p { margin: 0.1rem 0 0; color: #e5e7eb; font-size: 0.78rem; }
+
+    /* 3-Column Scoring Scale & Age Brackets */
+    .rubric-panel {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 0.6rem 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .rubric-3col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 0.45rem;
+    }
+    .rubric-col {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-top: 2.5px solid var(--dt-red);
+      border-radius: 4px;
+      padding: 0.4rem 0.55rem;
+      font-size: 0.7rem;
+      line-height: 1.3;
+    }
+    .rubric-col-title {
+      font-weight: 800;
+      color: var(--dt-black);
+      font-size: 0.74rem;
+      margin-bottom: 0.2rem;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 0.15rem;
+    }
+    .rubric-col-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.15rem 0.5rem;
+      color: #334155;
+    }
+    .age-bar {
+      border-top: 1px solid #e2e8f0;
+      padding-top: 0.35rem;
+      font-size: 0.72rem;
+      color: #1f2937;
+      text-align: center;
+    }
+
+    /* Compact 2-Column Main Body for Single-Page Print Fit */
+    .report-main-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 0.85rem;
+      align-items: start;
+    }
+    .report-col-header {
+      background: #111827;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 0.32rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+    }
+    .report-col-header.red {
+      background: var(--dt-red-dark);
+    }
+
+    .level-block {
+      margin-bottom: 0.65rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .level-title {
+      background: #1f2937;
+      color: #fff;
+      padding: 0.25rem 0.55rem;
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+    .cat-subtitle {
+      background: #f3f4f6;
+      padding: 0.18rem 0.55rem;
+      font-weight: 700;
+      font-size: 0.68rem;
+      color: var(--dt-red-dark);
+      border-top: 1px solid #e5e7eb;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .compact-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.7rem;
+    }
+    .compact-table td {
+      padding: 0.16rem 0.45rem;
+      border-bottom: 1px solid #f1f5f9;
+      line-height: 1.22;
+    }
+    .compact-table tr:last-child td {
+      border-bottom: none;
+    }
+    .compact-badge {
+      display: inline-block;
+      padding: 0.06rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: #111827;
+      color: #fff;
+    }
+
+    .awards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .award-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 5px;
+      padding: 0.35rem 0.55rem;
+      background: #fff;
+      break-inside: avoid;
+    }
+    .award-card h4 {
+      margin: 0 0 0.2rem;
+      color: var(--dt-red-dark);
+      font-size: 0.72rem;
+      border-bottom: 1px solid #fee2e2;
+      padding-bottom: 0.12rem;
+    }
+    .award-card ul {
+      margin: 0;
+      padding-left: 1rem;
+      font-size: 0.69rem;
+      line-height: 1.25;
+    }
+    .award-card li {
+      margin-bottom: 0.08rem;
+    }
+
+    @media (max-width: 820px) {
+      .rubric-3col { grid-template-columns: 1fr; }
+      .report-main-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Stat Cards for Season Rollup */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .stat-box {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-top: 4px solid var(--dt-red);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .stat-box .num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--dt-black);
+    }
+    .stat-box .lbl {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--dt-muted);
+      text-transform: uppercase;
+    }
+
+    /* Print Styles - Single-Page Optimization */
+    @page {
+      size: letter portrait;
+      margin: 0.32in;
+    }
+    @media print {
+      body { background: #fff; }
+      .topbar, .sync-bar, .no-print { display: none !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .report-sheet { border: none; padding: 0; }
+      .report-banner {
+        padding: 0.5rem 0.85rem;
+        margin-bottom: 0.45rem;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .report-banner h1 { font-size: 1.05rem; }
+      .report-banner p { font-size: 0.7rem; }
+      .rubric-panel { padding: 0.4rem 0.55rem; margin-bottom: 0.5rem; }
+      .rubric-3col { grid-template-columns: repeat(3, 1fr) !important; gap: 0.45rem; margin-bottom: 0.3rem; }
+      .rubric-col { padding: 0.28rem 0.45rem; font-size: 0.62rem; line-height: 1.2; }
+      .rubric-col-title { font-size: 0.66rem; margin-bottom: 0.1rem; }
+      .age-bar { font-size: 0.64rem; padding-top: 0.25rem; }
+      .report-main-grid { grid-template-columns: 1.35fr 1fr !important; gap: 0.55rem; }
+      .report-col-header { font-size: 0.7rem; padding: 0.22rem 0.45rem; margin-bottom: 0.35rem; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .level-block { margin-bottom: 0.4rem; }
+      .level-title { font-size: 0.66rem; padding: 0.18rem 0.45rem; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .cat-subtitle { font-size: 0.6rem; padding: 0.12rem 0.45rem; }
+      .compact-table { font-size: 0.61rem; }
+      .compact-table td { padding: 0.1rem 0.35rem; line-height: 1.15; }
+      .compact-badge { font-size: 0.55rem; padding: 0.04rem 0.28rem; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .awards-stack { gap: 0.3rem; }
+      .award-card { padding: 0.24rem 0.45rem; }
+      .award-card h4 { font-size: 0.64rem; margin-bottom: 0.12rem; }
+      .award-card ul { font-size: 0.6rem; line-height: 1.16; }
+      .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>Dance Trilogy</h1>
+    <span>2026–2027 Competition Results & Season Tracker</span>
+  </div>
+  <nav class="nav-tabs">
+    <button class="nav-btn active" onclick="switchView('entry', event)">1. Enter Scores</button>
+    <button class="nav-btn" onclick="switchView('report', event)">2. Competition PDF Sheet</button>
+    <button class="nav-btn" onclick="switchView('totals', event)">3. 3-Comp Season Totals</button>
+  </nav>
+</header>
+
+<div class="container">
+  <!-- Google Sheets Sync Bar -->
+  <div class="sync-bar">
+    <div class="sync-status">
+      <span class="dot" id="syncDot"></span>
+      <span id="syncText">Local Mode (Connect Google Sheet URL to sync across devices)</span>
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button class="btn btn-outline btn-sm" onclick="toggleSyncConfig()">Sheet Sync Setup</button>
+      <button class="btn btn-outline btn-sm" onclick="pullFromSheet()">Refresh Data</button>
+      <button class="btn btn-outline btn-sm" onclick="exportBackupJSON()">Backup JSON</button>
+    </div>
+  </div>
+
+  <!-- Collapsible Sync Setup -->
+  <div class="card no-print" id="syncConfigCard" style="display:none;">
+    <div class="card-header">
+      <h2>Google Sheet Live Sync Configuration</h2>
+    </div>
+    <p style="font-size:0.88rem; color:#4b5563; margin-top:0;">
+      Paste your deployed Google Apps Script Web App URL below. Once saved, all entries across Moxie, Luxxe, and High Voltage automatically sync to your Google Sheet.
+    </p>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <input type="text" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec" style="flex:1; min-width:260px;" />
+      <button class="btn btn-primary" onclick="saveScriptUrl()">Save & Sync</button>
+    </div>
+  </div>
+
+  <!-- VIEW 1: SCORE ENTRY -->
+  <section id="view-entry" class="view-section active">
+    <div class="card">
+      <div class="card-header">
+        <h2>Record Routine Result</h2>
+        <div style="display:flex; gap:0.5rem; align-items:center;">
+          <label style="margin:0;">Active Competition:</label>
+          <select id="compSelect" onchange="onCompChange()" style="width:auto; font-weight:700;">
+            <option value="Moxie">Moxie (PAC Collective)</option>
+            <option value="Luxxe">Luxxe (PAC Collective)</option>
+            <option value="High Voltage">High Voltage</option>
+          </select>
+        </div>
+      </div>
+
+      <form id="entryForm" onsubmit="saveEntry(event)">
+        <div class="grid-2" style="margin-bottom:1rem;">
+          <div>
+            <label for="routineSelect">Select Routine (1 Entry Per Routine Per Comp)</label>
+            <select id="routineSelect" onchange="onRoutineSelect()" required></select>
+          </div>
+          <div>
+            <label for="performerInput">Dancer(s) / Notes</label>
+            <input type="text" id="performerInput" placeholder="Dancer name(s)" />
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:1rem;">
+          <div>
+            <label for="levelSelect">Competition Level</label>
+            <select id="levelSelect" onchange="updateAutoTier()" required></select>
+          </div>
+          <div>
+            <label for="ageSelect">Age Division</label>
+            <select id="ageSelect" required></select>
+          </div>
+          <div>
+            <label for="categorySelect">Size Category</label>
+            <select id="categorySelect" required>
+              <option value="Solo">Solo</option>
+              <option value="Duet/Trio">Duet/Trio</option>
+              <option value="Small Group">Small Group</option>
+              <option value="Large Group">Large Group</option>
+              <option value="Line/Production">Line/Production</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:1rem;">
+          <div>
+            <label for="scoreInput">Adjudicated Numeric Score</label>
+            <input type="number" step="0.01" id="scoreInput" oninput="updateAutoTier()" placeholder="e.g. 285.63" required />
+          </div>
+          <div>
+            <label>Adjudicated Award Tier (Auto-Calculated)</label>
+            <div class="tier-display-box" id="tierDisplay">
+              <span id="tierDisplayText" style="font-weight:500; opacity:0.75;">Enter score to calculate...</span>
+              <span style="font-size:0.72rem; text-transform:uppercase; opacity:0.75;">Auto</span>
+            </div>
+            <input type="hidden" id="tierHiddenInput" value="" />
+          </div>
+        </div>
+
+        <!-- Checkboxes -->
+        <div class="check-group" style="margin-bottom:1rem;">
+          <div id="pacCheckboxWrapper">
+            <label class="check-row">
+              <input type="checkbox" id="pacCheck" />
+              <span>PAC ATTACK CALL BACK (Moxie & Luxxe)</span>
+            </label>
+          </div>
+
+          <div>
+            <label class="check-row">
+              <input type="checkbox" id="judgesCheck" onchange="toggleJudgesSection()" />
+              <span>Received a Judges / Special Award</span>
+            </label>
+            <div class="conditional-box" id="judgesBox">
+              <label>Award Title(s) (leave blank if general Judges Choice)</label>
+              <div id="judgesAwardsList"></div>
+              <button type="button" class="btn btn-outline btn-sm" style="margin-top:0.25rem;" onclick="addJudgesAwardField()">
+                + Add Another Judges / Special Award
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="check-row">
+              <input type="checkbox" id="overallCheck" onchange="toggleConditional('overallCheck', 'overallBox')" />
+              <span>Placed in Overalls (for this Level + Age + Size division)</span>
+            </label>
+            <div class="conditional-box" id="overallBox">
+              <label for="overallPlace">Overall Placement (1st – 20th)</label>
+              <select id="overallPlace">
+                <option value="1st">1st Overall</option>
+                <option value="2nd">2nd Overall</option>
+                <option value="3rd">3rd Overall</option>
+                <option value="4th">4th Overall</option>
+                <option value="5th">5th Overall</option>
+                <option value="6th">6th Overall</option>
+                <option value="7th">7th Overall</option>
+                <option value="8th">8th Overall</option>
+                <option value="9th">9th Overall</option>
+                <option value="10th">10th Overall</option>
+                <option value="11th">11th Overall</option>
+                <option value="12th">12th Overall</option>
+                <option value="13th">13th Overall</option>
+                <option value="14th">14th Overall</option>
+                <option value="15th">15th Overall</option>
+                <option value="16th">16th Overall</option>
+                <option value="17th">17th Overall</option>
+                <option value="18th">18th Overall</option>
+                <option value="19th">19th Overall</option>
+                <option value="20th">20th Overall</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <button type="submit" class="btn btn-primary" id="saveSubmitBtn">Save Routine Result</button>
+          <button type="button" class="btn btn-outline" onclick="resetForm()">Clear Form</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Saved Entries Table for Current Comp -->
+    <div class="card">
+      <div class="card-header">
+        <h2 id="tableHeading">Saved Entries — Moxie</h2>
+        <span id="entryCountBadge" class="badge badge-tier">0 Routines Entered</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Routine</th>
+              <th>Division (Level • Age • Size)</th>
+              <th>Score & Tier</th>
+              <th>Awards & Overalls</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="entriesTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: STYLED COMPETITION RESULTS DOCUMENT -->
+  <section id="view-report" class="view-section">
+    <div class="card no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <label style="margin:0;">Select Competition to Format:</label>
+        <select id="reportCompSelect" onchange="renderReport()" style="width:auto; font-weight:700;">
+          <option value="Moxie">Moxie (PAC Collective)</option>
+          <option value="Luxxe">Luxxe (PAC Collective)</option>
+          <option value="High Voltage">High Voltage</option>
+        </select>
+      </div>
+      <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+        <label style="margin:0; font-size:0.75rem; color:#4b5563;">Print Tip: In Print settings, set Scale to "Fit to 1 Page" if needed</label>
+        <button class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+    </div>
+
+    <div class="report-sheet" id="reportContainer"></div>
+  </section>
+
+  <!-- VIEW 3: 3-COMPETITION SEASON TOTALS -->
+  <section id="view-totals" class="view-section">
+    <div class="card no-print" style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="margin:0;">2026–2027 Season Summary (Moxie • Luxxe • High Voltage)</h2>
+      <button class="btn btn-primary" onclick="window.print()">Print Season Summary PDF</button>
+    </div>
+    <div id="totalsContainer"></div>
+  </section>
+</div>
+
+<script>
+  // 1. PRE-LOADED 26-27 TEAM PLAYLIST
+  const ROUTINES = [
+    { id: "r01", title: "Abbey", performers: "Aliyah/Journey", category: "Duet/Trio", age: "Junior", level: "" },
+    { id: "r02", title: "Abrakadabra", performers: "Zikarra/Loralye", category: "Duet/Trio", age: "Junior", level: "" },
+    { id: "r03", title: "All I Ask", performers: "Journey C.", category: "Solo", age: "Teen", level: "" },
+    { id: "r04", title: "Always Remember Us This Way", performers: "Lillian/Lilian", category: "Duet/Trio", age: "Teen", level: "" },
+    { id: "r05", title: "Angel By The Wings", performers: "Alexis K.", category: "Solo", age: "Teen", level: "" },
+    { id: "r06", title: "Birthday", performers: "Emmi/Ellie", category: "Duet/Trio", age: "Junior", level: "" },
+    { id: "r07", title: "Blow", performers: "Junior 1 Jazz", category: "Small Group", age: "Junior", level: "" },
+    { id: "r08", title: "Breakout", performers: "Blaire/Remi", category: "Duet/Trio", age: "Junior", level: "" },
+    { id: "r09", title: "Bump", performers: "Kali/Annie", category: "Duet/Trio", age: "Junior", level: "" },
+    { id: "r10", title: "Burned", performers: "Emalee/Avayla", category: "Duet/Trio", age: "Teen", level: "" },
+    { id: "r11", title: "Burnin’ Up", performers: "Avayla/Skylar", category: "Duet/Trio", age: "Teen", level: "" },
+    { id: "r12", title: "Chasing Shadows", performers: "Aliyah R.", category: "Solo", age: "Teen", level: "" },
+    { id: "r13", title: "Choose Your Fighter", performers: "Skylar L.", category: "Solo", age: "Junior", level: "" },
+    { id: "r14", title: "Daisy & Violet", performers: "Emalee/Chloe", category: "Duet/Trio", age: "Teen", level: "" },
+    { id: "r15", title: "Fallin’", performers: "Brynleigh R.", category: "Solo", age: "Junior", level: "" },
+    { id: "r16", title: "False Confidence", performers: "Loralye H.", category: "Solo", age: "Teen", level: "" },
+    { id: "r17", title: "Footprints", performers: "Alexis/Eslynn", category: "Duet/Trio", age: "Teen", level: "" },
+    { id: "r18", title: "Forget You", performers: "Junior Tap", category: "Small Group", age: "Junior", level: "" },
+    { id: "r19", title: "Forgot About Dre", performers: "Mia/Tahlia", category: "Duet/Trio", age: "Senior", level: "" },
+    { id: "r20", title: "Groovin’ Grannies Rewind", performers: "Olivia/Tahlia/Grace", category: "Duet/Trio", age: "Senior", level: "" },
+    { id: "r21", title: "Hercules", performers: "Team Production", category: "Line/Production", age: "Teen", level: "" },
+    { id: "r22", title: "Hold My Hand", performers: "Senior Lyrical", category: "Small Group", age: "Senior", level: "" },
+    { id: "r23", title: "Holding Out For A Hero", performers: "Lillian/Olivia", category: "Duet/Trio", age: "Senior", level: "" },
+    { id: "r24", title: "I’ll Stand By You", performers: "Emalee/Lillian", category: "Duet/Trio", age: "Senior", level: "" },
+    { id: "r25", title: "Honey Bee", performers: "Mini Jazz", category: "Small Group", age: "Mini", level: "" },
+    { id: "r26", title: "In Da Club", performers: "Team Line", category: "Line/Production", age: "Teen", level: "" },
+    { id: "r27", title: "Jump", performers: "Team Pom", category: "Large Group", age: "Teen", level: "" },
+    { id: "r28", title: "Let Her Go", performers: "Annie O.", category: "Solo", age: "Junior", level: "" },
+    { id: "r29", title: "Levitating", performers: "Emily/Carlee", category: "Duet/Trio", age: "Junior", level: "" },
+    { id: "r30", title: "Life of the Party", performers: "Kali W.", category: "Solo", age: "Junior", level: "" },
+    { id: "r31", title: "Loved Me That Way", performers: "Emmi W.", category: "Solo", age: "Junior", level: "" },
+    { id: "r32", title: "Lover, You Should’ve Come Over", performers: "Natalie O.", category: "Solo", age: "Senior", level: "" },
+    { id: "r33", title: "Material Girl", performers: "Grace R.", category: "Solo", age: "Teen", level: "" },
+    { id: "r34", title: "My Grand Plan", performers: "Violet T.", category: "Solo", age: "Junior", level: "" },
+    { id: "r35", title: "Nails, Hair, Hips, Heels", performers: "Junior 2 Jazz", category: "Small Group", age: "Junior", level: "" },
+    { id: "r36", title: "Panic Room", performers: "Avayla R.", category: "Solo", age: "Teen", level: "" },
+    { id: "r37", title: "Proud Mary", performers: "Senior Jazz", category: "Large Group", age: "Senior", level: "" },
+    { id: "r38", title: "Purple Rain", performers: "Natalie/Abella", category: "Duet/Trio", age: "Senior", level: "" },
+    { id: "r39", title: "Rainbow", performers: "Junior Lyrical Trio", category: "Duet/Trio", age: "Junior", level: "" },
+    { id: "r40", title: "Revolve", performers: "Modern", category: "Small Group", age: "Senior", level: "" },
+    { id: "r41", title: "Rule The World", performers: "Junior 1 Lyrical", category: "Small Group", age: "Junior", level: "" },
+    { id: "r42", title: "Secrets", performers: "Junior 2 Lyrical", category: "Small Group", age: "Junior", level: "" },
+    { id: "r43", title: "Shut Up and Dance", performers: "Carlee G.", category: "Solo", age: "Junior", level: "" },
+    { id: "r44", title: "Size", performers: "Mia E.", category: "Solo", age: "Senior", level: "" },
+    { id: "r45", title: "SOS", performers: "Aleeyah P.", category: "Solo", age: "Junior", level: "" },
+    { id: "r46", title: "Take It To Da House", performers: "Tahlia", category: "Solo", age: "Senior", level: "" },
+    { id: "r47", title: "That’s How Strong My Love Is", performers: "Abella S.", category: "Solo", age: "Senior", level: "" },
+    { id: "r48", title: "The Night We Met", performers: "Zikarra/Journey", category: "Duet/Trio", age: "Teen", level: "" },
+    { id: "r49", title: "Until We Go Down", performers: "Zikarra W.", category: "Solo", age: "Teen", level: "" },
+    { id: "r50", title: "Village", performers: "Lilian H.", category: "Solo", age: "Teen", level: "" },
+    { id: "r51", title: "Warrior", performers: "Chloe D.", category: "Solo", age: "Teen", level: "" },
+    { id: "r52", title: "Watch This", performers: "Lillian K.", category: "Solo", age: "Senior", level: "" },
+    { id: "r53", title: "Wings", performers: "Lilian/Alexis/Avayla", category: "Duet/Trio", age: "Teen", level: "" },
+    { id: "r54", title: "Witching Hour", performers: "Team Acro", category: "Large Group", age: "Teen", level: "" },
+    { id: "r55", title: "You Can’t Stop The Girl", performers: "Emalee H.", category: "Solo", age: "Teen", level: "" },
+    { id: "r56", title: "You Say", performers: "Olivia L.", category: "Solo", age: "Senior", level: "" }
+  ];
+
+  // 2. COMPETITION RUBRICS (WITH STRUCTURED 3-COLUMN SCORING COLUMNS)
+  const COMP_CONFIG = {
+    "Moxie": {
+      fullName: "Moxie (PAC Collective)",
+      hasPacCallback: true,
+      ages: ["Mini: 5 & Under", "Petite: 6-8 yrs", "Junior: 9-10 yrs", "Pre-Teen: 11-12 yrs", "Teen: 13-15 yrs", "Senior: 16-19 yrs"],
+      levels: ["Advanced (Beginner)", "Competitive (Intermediate)", "Pre-Professional (Elite)"],
+      scoringCols: [
+        {
+          title: "Advanced (Beginner)",
+          items: ["Platinum: 275-300", "Gold: 270-274.99", "Silver: 265-269.99", "Bronze: 0-264.99"]
+        },
+        {
+          title: "Competitive (Intermediate)",
+          items: ["Crystal: 285-300", "Platinum: 280-284.99", "Gold: 275-279.99", "Silver: 270-274.99", "Bronze: 0-269.99"]
+        },
+        {
+          title: "Pre-Professional (Elite)",
+          items: ["XTREME: 295-300", "Crystal: 290-294.99", "Platinum: 285-289.99", "Gold: 280-284.99", "Silver: 275-279.99", "Bronze: 0-274.99"]
+        }
+      ],
+      getTier(level, score) {
+        if (level.includes("Advanced")) {
+          if (score >= 275) return "Platinum";
+          if (score >= 270) return "Gold";
+          if (score >= 265) return "Silver";
+          return "Bronze";
+        }
+        if (level.includes("Competitive")) {
+          if (score >= 285) return "Crystal";
+          if (score >= 280) return "Platinum";
+          if (score >= 275) return "Gold";
+          if (score >= 270) return "Silver";
+          return "Bronze";
+        }
+        if (score >= 295) return "XTREME";
+        if (score >= 290) return "Crystal";
+        if (score >= 285) return "Platinum";
+        if (score >= 280) return "Gold";
+        if (score >= 275) return "Silver";
+        return "Bronze";
+      }
+    },
+    "Luxxe": {
+      fullName: "Luxxe (PAC Collective)",
+      hasPacCallback: true,
+      ages: ["Mini: 5 & Under", "Petite: 6-8 yrs", "Junior: 9-10 yrs", "Pre-Teen: 11-12 yrs", "Teen: 13-15 yrs", "Senior: 16-19 yrs"],
+      levels: ["Advanced (Beginner)", "Competitive (Intermediate)", "Pre-Professional (Elite)"],
+      scoringCols: [
+        {
+          title: "Advanced (Beginner)",
+          items: ["Platinum: 275-300", "Gold: 270-274.99", "Silver: 265-269.99", "Bronze: 0-264.99"]
+        },
+        {
+          title: "Competitive (Intermediate)",
+          items: ["Crystal: 285-300", "Platinum: 280-284.99", "Gold: 275-279.99", "Silver: 270-274.99", "Bronze: 0-269.99"]
+        },
+        {
+          title: "Pre-Professional (Elite)",
+          items: ["ELITE: 295-300", "Crystal: 290-294.99", "Platinum: 285-289.99", "Gold: 280-284.99", "Silver: 275-279.99", "Bronze: 0-274.99"]
+        }
+      ],
+      getTier(level, score) {
+        if (level.includes("Advanced")) {
+          if (score >= 275) return "Platinum";
+          if (score >= 270) return "Gold";
+          if (score >= 265) return "Silver";
+          return "Bronze";
+        }
+        if (level.includes("Competitive")) {
+          if (score >= 285) return "Crystal";
+          if (score >= 280) return "Platinum";
+          if (score >= 275) return "Gold";
+          if (score >= 270) return "Silver";
+          return "Bronze";
+        }
+        if (score >= 295) return "ELITE";
+        if (score >= 290) return "Crystal";
+        if (score >= 285) return "Platinum";
+        if (score >= 280) return "Gold";
+        if (score >= 275) return "Silver";
+        return "Bronze";
+      }
+    },
+    "High Voltage": {
+      fullName: "High Voltage",
+      hasPacCallback: false,
+      ages: ["Mini: 5 & Under", "Petite: 6-8 yrs", "Junior: 9-11 yrs", "Teen: 12-14 yrs", "Senior: 15-19 yrs"],
+      levels: ["Division 1 (Beginner)", "Division 2 (Intermediate)", "Division 3 (Elite)"],
+      scoringCols: [
+        {
+          title: "Division 1 (Beginner)",
+          items: ["Platinum: 270-300", "High Gold: 258-269.9", "Gold: 246-257.9", "High Silver: 0-245.9"]
+        },
+        {
+          title: "Division 2 (Intermediate)",
+          items: ["Platinum: 275-300", "High Gold: 265-274.9", "Gold: 255-264.9", "High Silver: 0-254.9"]
+        },
+        {
+          title: "Division 3 (Elite)",
+          items: ["Electric Platinum: 291-300", "Platinum: 280-290.9", "High Gold: 270-279.9", "Gold: 260-269.9", "High Silver: 0-259.9"]
+        }
+      ],
+      getTier(level, score) {
+        if (level.includes("Division 1")) {
+          if (score >= 270) return "Platinum";
+          if (score >= 258) return "High Gold";
+          if (score >= 246) return "Gold";
+          return "High Silver";
+        }
+        if (level.includes("Division 2")) {
+          if (score >= 275) return "Platinum";
+          if (score >= 265) return "High Gold";
+          if (score >= 255) return "Gold";
+          return "High Silver";
+        }
+        if (score >= 291) return "Electric Platinum";
+        if (score >= 280) return "Platinum";
+        if (score >= 270) return "High Gold";
+        if (score >= 260) return "Gold";
+        return "High Silver";
+      }
+    }
+  };
+
+  // STATE
+  let resultsData = JSON.parse(localStorage.getItem("dt_comp_results_2627") || "[]");
+  let scriptUrl = localStorage.getItem("dt_apps_script_url") || "";
+  let editingId = null;
+
+  // INIT
+  window.addEventListener("DOMContentLoaded", () => {
+    onCompChange();
+    if (scriptUrl) {
+      document.getElementById("scriptUrlInput").value = scriptUrl;
+      pullFromSheet();
+    }
+  });
+
+  // Populate dropdown & disable routines already entered for the active competition
+  function populateRoutineDropdown(selectedRoutineId = null) {
+    const comp = document.getElementById("compSelect").value;
+    const sel = document.getElementById("routineSelect");
+    const enteredIds = new Set(
+      resultsData
+        .filter(r => r.comp === comp && r.id !== editingId)
+        .map(r => r.routineId)
+    );
+
+    sel.innerHTML = "";
+    let firstAvailableId = null;
+
+    ROUTINES.forEach(r => {
+      const opt = document.createElement("option");
+      opt.value = r.id;
+      const isEntered = enteredIds.has(r.id);
+      if (isEntered) {
+        opt.disabled = true;
+        opt.textContent = `✓ ${r.title} (${r.category}${r.performers ? " — " + r.performers : ""}) — Entered`;
+      } else {
+        if (!firstAvailableId) firstAvailableId = r.id;
+        opt.textContent = `${r.title} (${r.category}${r.performers ? " — " + r.performers : ""})`;
+      }
+      sel.appendChild(opt);
+    });
+
+    if (selectedRoutineId && !enteredIds.has(selectedRoutineId)) {
+      sel.value = selectedRoutineId;
+    } else if (firstAvailableId) {
+      sel.value = firstAvailableId;
+    }
+  }
+
+  function onRoutineSelect() {
+    const rId = document.getElementById("routineSelect").value;
+    const routine = ROUTINES.find(r => r.id === rId);
+    if (!routine) return;
+    document.getElementById("performerInput").value = routine.performers || "";
+    document.getElementById("categorySelect").value = routine.category;
+
+    const ageSel = document.getElementById("ageSelect");
+    for (let opt of ageSel.options) {
+      if (opt.value.startsWith(routine.age)) {
+        ageSel.value = opt.value;
+        break;
+      }
+    }
+  }
+
+  function onCompChange() {
+    const comp = document.getElementById("compSelect").value;
+    const cfg = COMP_CONFIG[comp];
+
+    // Update Levels
+    const lvlSel = document.getElementById("levelSelect");
+    lvlSel.innerHTML = cfg.levels.map(l => `<option value="${l}">${l}</option>`).join("");
+    if (lvlSel.options.length > 1) lvlSel.selectedIndex = 1;
+
+    // Update Ages
+    const ageSel = document.getElementById("ageSelect");
+    ageSel.innerHTML = cfg.ages.map(a => `<option value="${a}">${a}</option>`).join("");
+
+    // Show/hide PAC Attack Call Back
+    document.getElementById("pacCheckboxWrapper").style.display = cfg.hasPacCallback ? "block" : "none";
+    if (!cfg.hasPacCallback) document.getElementById("pacCheck").checked = false;
+
+    populateRoutineDropdown();
+    onRoutineSelect();
+    updateAutoTier();
+    renderEntriesTable();
+  }
+
+  function updateAutoTier() {
+    const comp = document.getElementById("compSelect").value;
+    const level = document.getElementById("levelSelect").value;
+    const score = parseFloat(document.getElementById("scoreInput").value);
+    const displayBox = document.getElementById("tierDisplay");
+    const displayText = document.getElementById("tierDisplayText");
+    const hiddenInput = document.getElementById("tierHiddenInput");
+
+    if (!isNaN(score)) {
+      const tier = COMP_CONFIG[comp].getTier(level, score);
+      hiddenInput.value = tier;
+      displayText.textContent = tier;
+      displayText.style.opacity = "1";
+      displayText.style.fontWeight = "800";
+      displayBox.classList.add("has-tier");
+    } else {
+      hiddenInput.value = "";
+      displayText.textContent = "Enter score to calculate...";
+      displayText.style.opacity = "0.75";
+      displayText.style.fontWeight = "500";
+      displayBox.classList.remove("has-tier");
+    }
+  }
+
+  function toggleConditional(checkId, boxId) {
+    const checked = document.getElementById(checkId).checked;
+    const box = document.getElementById(boxId);
+    if (checked) box.classList.add("visible");
+    else box.classList.remove("visible");
+  }
+
+  // MULTIPLE JUDGES / SPECIAL AWARDS HELPERS
+  function toggleJudgesSection() {
+    const checked = document.getElementById("judgesCheck").checked;
+    const box = document.getElementById("judgesBox");
+    const list = document.getElementById("judgesAwardsList");
+    if (checked) {
+      box.classList.add("visible");
+      if (list.children.length === 0) {
+        addJudgesAwardField("");
+      }
+    } else {
+      box.classList.remove("visible");
+      list.innerHTML = "";
+    }
+  }
+
+  function addJudgesAwardField(value = "") {
+    const list = document.getElementById("judgesAwardsList");
+    const row = document.createElement("div");
+    row.className = "judge-award-row";
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.className = "judges-award-input";
+    input.placeholder = "e.g. Most Creative Concept, Best In Show, Choreography...";
+    input.value = value;
+    row.appendChild(input);
+
+    if (list.children.length > 0) {
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "btn btn-outline btn-sm";
+      removeBtn.textContent = "Remove";
+      removeBtn.onclick = () => row.remove();
+      row.appendChild(removeBtn);
+    }
+
+    list.appendChild(row);
+  }
+
+  function parseJudgesAwardsList(entry) {
+    const isTrue = v => v === true || v === "TRUE" || v === "true";
+    if (!isTrue(entry.judgesAward)) return [];
+    const raw = String(entry.judgesAwardName || "").trim();
+    if (!raw) return [""];
+    return raw.split(" | ").map(s => s.trim());
+  }
+
+  // SAVE & SYNC
+  async function saveEntry(e) {
+    e.preventDefault();
+    const comp = document.getElementById("compSelect").value;
+    const rId = document.getElementById("routineSelect").value;
+    const routine = ROUTINES.find(r => r.id === rId);
+    if (!routine) return;
+
+    // Guard against duplicate entry for same routine & competition
+    const duplicate = resultsData.find(item => item.comp === comp && item.routineId === rId && item.id !== editingId);
+    if (duplicate) {
+      alert(`"${routine.title}" has already been entered for ${comp}. Click Edit next to its row below if you want to update it.`);
+      return;
+    }
+
+    const scoreVal = parseFloat(document.getElementById("scoreInput").value);
+    const computedTier = COMP_CONFIG[comp].getTier(document.getElementById("levelSelect").value, scoreVal);
+
+    const hasJudges = document.getElementById("judgesCheck").checked;
+    let combinedAwards = "";
+    if (hasJudges) {
+      const inputs = Array.from(document.querySelectorAll(".judges-award-input"));
+      const names = inputs.map(inp => inp.value.trim()).filter(v => v !== "");
+      combinedAwards = names.join(" | ");
+    }
+
+    const entry = {
+      id: editingId || `${comp}_${rId}_${Date.now()}`,
+      comp,
+      routineId: rId,
+      title: routine.title,
+      performers: document.getElementById("performerInput").value.trim(),
+      category: document.getElementById("categorySelect").value,
+      age: document.getElementById("ageSelect").value,
+      level: document.getElementById("levelSelect").value,
+      score: scoreVal.toFixed(2),
+      tier: computedTier,
+      pacCallback: document.getElementById("pacCheck").checked,
+      judgesAward: hasJudges,
+      judgesAwardName: combinedAwards,
+      isOverall: document.getElementById("overallCheck").checked,
+      overallPlace: document.getElementById("overallCheck").checked ? document.getElementById("overallPlace").value : "",
+      updatedAt: new Date().toISOString()
+    };
+
+    const idx = resultsData.findIndex(item => item.id === entry.id);
+    if (idx >= 0) resultsData[idx] = entry;
+    else resultsData.push(entry);
+
+    localStorage.setItem("dt_comp_results_2627", JSON.stringify(resultsData));
+    resetForm();
+    renderEntriesTable();
+
+    if (scriptUrl) {
+      setSyncStatus("syncing", "Saving to Google Sheet...");
+      try {
+        await fetch(scriptUrl, {
+          method: "POST",
+          body: JSON.stringify({ action: "save", entry })
+        });
+        setSyncStatus("connected", "Synced with Google Sheet");
+      } catch (err) {
+        setSyncStatus("error", "Saved locally (Google Sheet sync failed)");
+      }
+    }
+  }
+
+  function editEntry(id) {
+    const item = resultsData.find(r => r.id === id);
+    if (!item) return;
+    editingId = id;
+    document.getElementById("compSelect").value = item.comp;
+    onCompChange();
+    populateRoutineDropdown(item.routineId);
+    document.getElementById("routineSelect").value = item.routineId;
+    document.getElementById("performerInput").value = item.performers;
+    document.getElementById("levelSelect").value = item.level;
+    document.getElementById("ageSelect").value = item.age;
+    document.getElementById("categorySelect").value = item.category;
+    document.getElementById("scoreInput").value = item.score;
+    document.getElementById("saveSubmitBtn").textContent = "Update Routine Result";
+    updateAutoTier();
+
+    const isTrue = v => v === true || v === "TRUE" || v === "true";
+    document.getElementById("pacCheck").checked = isTrue(item.pacCallback);
+
+    const hasJudges = isTrue(item.judgesAward);
+    document.getElementById("judgesCheck").checked = hasJudges;
+    const list = document.getElementById("judgesAwardsList");
+    list.innerHTML = "";
+    if (hasJudges) {
+      document.getElementById("judgesBox").classList.add("visible");
+      const awards = parseJudgesAwardsList(item);
+      awards.forEach(a => addJudgesAwardField(a));
+    } else {
+      document.getElementById("judgesBox").classList.remove("visible");
+    }
+
+    document.getElementById("overallCheck").checked = isTrue(item.isOverall);
+    if (item.overallPlace) document.getElementById("overallPlace").value = item.overallPlace;
+    toggleConditional("overallCheck", "overallBox");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  async function deleteEntry(id) {
+    if (!confirm("Delete this routine entry?")) return;
+    resultsData = resultsData.filter(r => r.id !== id);
+    localStorage.setItem("dt_comp_results_2627", JSON.stringify(resultsData));
+    if (editingId === id) editingId = null;
+    populateRoutineDropdown();
+    onRoutineSelect();
+    renderEntriesTable();
+    if (scriptUrl) {
+      setSyncStatus("syncing", "Deleting from Google Sheet...");
+      try {
+        await fetch(scriptUrl, {
+          method: "POST",
+          body: JSON.stringify({ action: "delete", id })
+        });
+        setSyncStatus("connected", "Synced with Google Sheet");
+      } catch (err) {
+        setSyncStatus("error", "Deleted locally");
+      }
+    }
+  }
+
+  function resetForm() {
+    editingId = null;
+    document.getElementById("saveSubmitBtn").textContent = "Save Routine Result";
+    document.getElementById("scoreInput").value = "";
+    updateAutoTier();
+    document.getElementById("pacCheck").checked = false;
+    document.getElementById("judgesCheck").checked = false;
+    document.getElementById("judgesAwardsList").innerHTML = "";
+    document.getElementById("judgesBox").classList.remove("visible");
+    document.getElementById("overallCheck").checked = false;
+    toggleConditional("overallCheck", "overallBox");
+    populateRoutineDropdown();
+    onRoutineSelect();
+  }
+
+  function renderEntriesTable() {
+    const comp = document.getElementById("compSelect").value;
+    const filtered = resultsData
+      .filter(r => r.comp === comp)
+      .sort((a, b) => parseFloat(b.score) - parseFloat(a.score));
+
+    document.getElementById("tableHeading").textContent = `Saved Entries — ${COMP_CONFIG[comp].fullName}`;
+    document.getElementById("entryCountBadge").textContent = `${filtered.length} of ${ROUTINES.length} Routines Entered`;
+
+    const tbody = document.getElementById("entriesTableBody");
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#6b7280; padding:1.5rem;">No scores entered for ${comp} yet.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(r => {
+      const badges = [];
+      if (r.pacCallback === true || r.pacCallback === "TRUE") badges.push(`<span class="badge badge-pac">PAC Callback</span>`);
+      const awardsList = parseJudgesAwardsList(r);
+      awardsList.forEach(aw => {
+        badges.push(`<span class="badge badge-judge">${aw ? aw : "Judges Award"}</span>`);
+      });
+      if (r.isOverall === true || r.isOverall === "TRUE") {
+        badges.push(`<span class="badge badge-overall">${r.overallPlace} Overall</span>`);
+      }
+
+      return `
+        <tr>
+          <td><strong>${r.title}</strong>${r.performers ? `<br><small style="color:#6b7280;">${r.performers}</small>` : ""}</td>
+          <td>${r.level}<br><small style="color:#6b7280;">${r.age} • ${r.category}</small></td>
+          <td><strong>${Number(r.score).toFixed(2)}</strong><br><span class="badge badge-tier">${r.tier}</span></td>
+          <td>${badges.join(" ") || "<span style='color:#9ca3af;'>—</span>"}</td>
+          <td>
+            <button class="btn btn-outline btn-sm" onclick="editEntry('${r.id}')">Edit</button>
+            <button class="btn btn-outline btn-sm" onclick="deleteEntry('${r.id}')">Delete</button>
+          </td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  // VIEW SWITCHING
+  function switchView(view, evt) {
+    document.querySelectorAll(".view-section").forEach(el => el.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
+    document.getElementById(`view-${view}`).classList.add("active");
+    if (evt && evt.target) evt.target.classList.add("active");
+
+    if (view === "report") renderReport();
+    if (view === "totals") renderSeasonTotals();
+  }
+
+  // VIEW 2: STYLED COMPETITION RESULTS PDF SHEET (3-COLUMN RUBRIC + COMPACT 2-COL BODY)
+  function renderReport() {
+    const comp = document.getElementById("reportCompSelect").value;
+    const cfg = COMP_CONFIG[comp];
+    const entries = resultsData.filter(r => r.comp === comp);
+
+    const isTrue = v => v === true || v === "TRUE" || v === "true";
+
+    // Build 3-Column Scoring Scale HTML
+    const scoringColsHtml = cfg.scoringCols.map(col => `
+      <div class="rubric-col">
+        <div class="rubric-col-title"><strong>${col.title}</strong></div>
+        <div class="rubric-col-list">
+          ${col.items.map(it => `<span>${it}</span>`).join("")}
+        </div>
+      </div>
+    `).join("");
+
+    // Build Left Column: Studio Results by Level -> Category
+    let resultsHtml = "";
+    cfg.levels.forEach(lvl => {
+      const lvlItems = entries.filter(e => e.level === lvl);
+      if (lvlItems.length === 0) return;
+
+      const groups = lvlItems.filter(e => ["Small Group", "Large Group", "Line/Production"].includes(e.category))
+        .sort((a, b) => parseFloat(b.score) - parseFloat(a.score));
+      const duets = lvlItems.filter(e => e.category === "Duet/Trio")
+        .sort((a, b) => parseFloat(b.score) - parseFloat(a.score));
+      const solos = lvlItems.filter(e => e.category === "Solo")
+        .sort((a, b) => parseFloat(b.score) - parseFloat(a.score));
+
+      const renderSubTable = (label, list) => {
+        if (list.length === 0) return "";
+        return `
+          <div class="cat-subtitle">${label}</div>
+          <table class="compact-table">
+            <tbody>
+              ${list.map((item, i) => `
+                <tr>
+                  <td style="width:22px; font-weight:700; color:#6b7280;">${i + 1}.</td>
+                  <td><strong>${item.title}</strong>${item.performers ? ` <span style="color:#6b7280;">(${item.performers})</span>` : ""}</td>
+                  <td style="text-align:right; width:52px; font-weight:700;">${Number(item.score).toFixed(2)}</td>
+                  <td style="text-align:right; width:82px;"><span class="compact-badge">${item.tier}</span></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      };
+
+      resultsHtml += `
+        <div class="level-block">
+          <div class="level-title">${lvl}</div>
+          ${renderSubTable("GROUPS", groups)}
+          ${renderSubTable("DUETS / TRIOS", duets)}
+          ${renderSubTable("SOLOS", solos)}
+        </div>
+      `;
+    });
+
+    // Build Right Column: PAC Attack Callbacks, Judges Awards, and Overalls
+    const pacItems = entries.filter(e => isTrue(e.pacCallback));
+    const judgeBullets = [];
+    entries.forEach(j => {
+      const awards = parseJudgesAwardsList(j);
+      awards.forEach(aw => {
+        judgeBullets.push(`<li>${aw ? `<strong>${aw}</strong> — ` : ""}${j.title}</li>`);
+      });
+    });
+
+    const overallItems = entries.filter(e => isTrue(e.isOverall));
+    const overallGroups = {};
+    overallItems.forEach(item => {
+      const cleanLevel = item.level.split(" (")[0];
+      const cleanAge = item.age.split(" (")[0].split(":")[0];
+      const key = `${cleanLevel} ${cleanAge} ${item.category} Overalls`;
+      if (!overallGroups[key]) overallGroups[key] = [];
+      overallGroups[key].push(item);
+    });
+
+    const parsePlace = p => parseInt(String(p).replace(/\D/g, ""), 10) || 99;
+
+    let overallsHtml = Object.keys(overallGroups).sort().map(groupTitle => {
+      const sorted = overallGroups[groupTitle].sort((a, b) => parsePlace(a.overallPlace) - parsePlace(b.overallPlace));
+      return `
+        <div class="award-card">
+          <h4>${groupTitle}</h4>
+          <ul>
+            ${sorted.map(o => `<li><strong>${o.overallPlace}</strong> — ${o.title}</li>`).join("")}
+          </ul>
+        </div>
+      `;
+    }).join("");
+
+    document.getElementById("reportContainer").innerHTML = `
+      <div class="report-banner">
+        <div>
+          <h1>DANCE TRILOGY — ${cfg.fullName.toUpperCase()}</h1>
+          <p>2026–2027 Competition Season Official Studio Results</p>
+        </div>
+        <div style="text-align:right; font-size:0.78rem;">
+          <strong>${entries.length}</strong> Routines • <strong>${overallItems.length}</strong> Overalls
+        </div>
+      </div>
+
+      <div class="rubric-panel">
+        <div class="rubric-3col">
+          ${scoringColsHtml}
+        </div>
+        <div class="age-bar">
+          <strong>Age Divisions:</strong> ${cfg.ages.join(" &nbsp;|&nbsp; ")}
+        </div>
+      </div>
+
+      <div class="report-main-grid">
+        <div>
+          <div class="report-col-header">Studio Results</div>
+          ${resultsHtml || `<p style="color:#6b7280; font-size:0.85rem;">No routines entered for ${cfg.fullName} yet.</p>`}
+        </div>
+
+        <div>
+          <div class="report-col-header red">Overalls & Special Awards</div>
+          <div class="awards-stack">
+            ${cfg.hasPacCallback ? `
+              <div class="award-card" style="border-top:2.5px solid #f59e0b;">
+                <h4>PAC ATTACK CALLBACKS</h4>
+                ${pacItems.length ? `<ul>${pacItems.map(p => `<li><strong>${p.title}</strong></li>`).join("")}</ul>` : `<p style="font-size:0.72rem; color:#6b7280; margin:0;">None recorded</p>`}
+              </div>
+            ` : ""}
+
+            <div class="award-card" style="border-top:2.5px solid #8b5cf6;">
+              <h4>Judges & Special Awards</h4>
+              ${judgeBullets.length ? `<ul>${judgeBullets.join("")}</ul>` : `<p style="font-size:0.72rem; color:#6b7280; margin:0;">None recorded</p>`}
+            </div>
+
+            ${overallsHtml}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // VIEW 3: 3-COMPETITION SEASON TOTALS
+  function renderSeasonTotals() {
+    const isTrue = v => v === true || v === "TRUE" || v === "true";
+    const comps = ["Moxie", "Luxxe", "High Voltage"];
+
+    const countJudgesForComp = c => {
+      return resultsData
+        .filter(r => r.comp === c)
+        .reduce((acc, r) => acc + parseJudgesAwardsList(r).length, 0);
+    };
+
+    const totalRoutines = resultsData.length;
+    const totalOveralls = resultsData.filter(r => isTrue(r.isOverall)).length;
+    const firstOveralls = resultsData.filter(r => isTrue(r.isOverall) && r.overallPlace === "1st").length;
+    const secondOveralls = resultsData.filter(r => isTrue(r.isOverall) && r.overallPlace === "2nd").length;
+    const thirdOveralls = resultsData.filter(r => isTrue(r.isOverall) && r.overallPlace === "3rd").length;
+    const totalJudges = comps.reduce((sum, c) => sum + countJudgesForComp(c), 0);
+    const totalPac = resultsData.filter(r => isTrue(r.pacCallback)).length;
+
+    const allTiers = ["XTREME", "ELITE", "Electric Platinum", "Crystal", "Platinum", "High Gold", "Gold", "High Silver", "Silver", "Bronze"];
+    const tierRows = allTiers.map(tier => {
+      const counts = comps.map(c => resultsData.filter(r => r.comp === c && r.tier === tier).length);
+      const sum = counts.reduce((a, b) => a + b, 0);
+      if (sum === 0) return "";
+      return `
+        <tr>
+          <td><span class="badge badge-tier">${tier}</span></td>
+          <td>${counts[0]}</td>
+          <td>${counts[1]}</td>
+          <td>${counts[2]}</td>
+          <td><strong>${sum}</strong></td>
+        </tr>
+      `;
+    }).join("");
+
+    const levelGroups = ["Beginner (Advanced / Div 1)", "Intermediate (Competitive / Div 2)", "Elite (Pre-Pro / Div 3)"];
+    const matchLevelGroup = (lvl, idx) => {
+      if (idx === 0) return lvl.includes("Advanced") || lvl.includes("Division 1");
+      if (idx === 1) return lvl.includes("Competitive") || lvl.includes("Division 2");
+      return lvl.includes("Pre-Professional") || lvl.includes("Division 3");
+    };
+
+    const levelRows = levelGroups.map((label, idx) => {
+      const counts = comps.map(c => resultsData.filter(r => r.comp === c && isTrue(r.isOverall) && matchLevelGroup(r.level, idx)).length);
+      const sum = counts.reduce((a, b) => a + b, 0);
+      return `
+        <tr>
+          <td><strong>${label}</strong></td>
+          <td>${counts[0]}</td>
+          <td>${counts[1]}</td>
+          <td>${counts[2]}</td>
+          <td><strong>${sum}</strong></td>
+        </tr>
+      `;
+    }).join("");
+
+    document.getElementById("totalsContainer").innerHTML = `
+      <div class="stat-grid">
+        <div class="stat-box"><div class="num">${totalRoutines}</div><div class="lbl">Total Performances</div></div>
+        <div class="stat-box"><div class="num">${totalOveralls}</div><div class="lbl">Total Overalls</div></div>
+        <div class="stat-box"><div class="num">${firstOveralls}</div><div class="lbl">1st Place Overalls</div></div>
+        <div class="stat-box"><div class="num">${secondOveralls}</div><div class="lbl">2nd Place Overalls</div></div>
+        <div class="stat-box"><div class="num">${thirdOveralls}</div><div class="lbl">3rd Place Overalls</div></div>
+        <div class="stat-box"><div class="num">${totalJudges}</div><div class="lbl">Judges Awards</div></div>
+        <div class="stat-box"><div class="num">${totalPac}</div><div class="lbl">PAC Call Backs</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2>Adjudicated Medal Breakdown Across All 3 Competitions</h2></div>
+        <table>
+          <thead>
+            <tr>
+              <th>Adjudicated Award Tier</th>
+              <th>Moxie</th>
+              <th>Luxxe</th>
+              <th>High Voltage</th>
+              <th>Season Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${tierRows || `<tr><td colspan="5" style="text-align:center; color:#6b7280;">No scores recorded yet.</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2>Overall Placements & Special Awards by Competition</h2></div>
+        <table>
+          <thead>
+            <tr>
+              <th>Award Category / Level</th>
+              <th>Moxie</th>
+              <th>Luxxe</th>
+              <th>High Voltage</th>
+              <th>Season Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${levelRows}
+            <tr>
+              <td><strong>1st Place Overalls</strong></td>
+              <td>${resultsData.filter(r => r.comp === "Moxie" && isTrue(r.isOverall) && r.overallPlace === "1st").length}</td>
+              <td>${resultsData.filter(r => r.comp === "Luxxe" && isTrue(r.isOverall) && r.overallPlace === "1st").length}</td>
+              <td>${resultsData.filter(r => r.comp === "High Voltage" && isTrue(r.isOverall) && r.overallPlace === "1st").length}</td>
+              <td><strong>${firstOveralls}</strong></td>
+            </tr>
+            <tr>
+              <td><strong>2nd Place Overalls</strong></td>
+              <td>${resultsData.filter(r => r.comp === "Moxie" && isTrue(r.isOverall) && r.overallPlace === "2nd").length}</td>
+              <td>${resultsData.filter(r => r.comp === "Luxxe" && isTrue(r.isOverall) && r.overallPlace === "2nd").length}</td>
+              <td>${resultsData.filter(r => r.comp === "High Voltage" && isTrue(r.isOverall) && r.overallPlace === "2nd").length}</td>
+              <td><strong>${secondOveralls}</strong></td>
+            </tr>
+            <tr>
+              <td><strong>3rd Place Overalls</strong></td>
+              <td>${resultsData.filter(r => r.comp === "Moxie" && isTrue(r.isOverall) && r.overallPlace === "3rd").length}</td>
+              <td>${resultsData.filter(r => r.comp === "Luxxe" && isTrue(r.isOverall) && r.overallPlace === "3rd").length}</td>
+              <td>${resultsData.filter(r => r.comp === "High Voltage" && isTrue(r.isOverall) && r.overallPlace === "3rd").length}</td>
+              <td><strong>${thirdOveralls}</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Judges / Special Awards</strong></td>
+              <td>${countJudgesForComp("Moxie")}</td>
+              <td>${countJudgesForComp("Luxxe")}</td>
+              <td>${countJudgesForComp("High Voltage")}</td>
+              <td><strong>${totalJudges}</strong></td>
+            </tr>
+            <tr>
+              <td><strong>PAC Attack Call Backs</strong></td>
+              <td>${resultsData.filter(r => r.comp === "Moxie" && isTrue(r.pacCallback)).length}</td>
+              <td>${resultsData.filter(r => r.comp === "Luxxe" && isTrue(r.pacCallback)).length}</td>
+              <td>—</td>
+              <td><strong>${totalPac}</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  // GOOGLE SHEETS & BACKUP HELPERS
+  function toggleSyncConfig() {
+    const el = document.getElementById("syncConfigCard");
+    el.style.display = el.style.display === "none" ? "block" : "none";
+  }
+
+  function saveScriptUrl() {
+    scriptUrl = document.getElementById("scriptUrlInput").value.trim();
+    localStorage.setItem("dt_apps_script_url", scriptUrl);
+    toggleSyncConfig();
+    if (scriptUrl) pullFromSheet();
+  }
+
+  async function pullFromSheet() {
+    if (!scriptUrl) return;
+    setSyncStatus("syncing", "Syncing from Google Sheet...");
+    try {
+      const res = await fetch(scriptUrl);
+      const json = await res.json();
+      if (json.status === "ok" && Array.isArray(json.rows)) {
+        resultsData = json.rows;
+        localStorage.setItem("dt_comp_results_2627", JSON.stringify(resultsData));
+        populateRoutineDropdown();
+        onRoutineSelect();
+        renderEntriesTable();
+        setSyncStatus("connected", `Connected to Google Sheet (${resultsData.length} saved entries)`);
+      }
+    } catch (err) {
+      setSyncStatus("error", "Could not reach Google Sheet — using local cache");
+    }
+  }
+
+  function setSyncStatus(state, text) {
+    const dot = document.getElementById("syncDot");
+    dot.className = "dot " + (state === "connected" ? "connected" : state === "syncing" ? "syncing" : "");
+    document.getElementById("syncText").textContent = text;
+  }
+
+  function exportBackupJSON() {
+    const blob = new Blob([JSON.stringify(resultsData, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `Dance_Trilogy_26-27_Results_Backup_${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+  }
+</script>
+</body>
+</html>
