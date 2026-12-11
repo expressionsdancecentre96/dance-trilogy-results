@@ -537,10 +537,9 @@
   <div class="sync-bar">
     <div class="sync-status">
       <span class="dot" id="syncDot"></span>
-      <span id="syncText">Local Mode (Connect Google Sheet URL to sync across devices)</span>
+      <span id="syncText">Connecting to Dance Trilogy Google Sheet...</span>
     </div>
     <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-      <button class="btn btn-outline btn-sm" onclick="toggleSyncConfig()">Sheet Sync Setup</button>
       <button class="btn btn-outline btn-sm" onclick="pullFromSheet()">Refresh Data</button>
       <button class="btn btn-outline btn-sm" onclick="exportBackupJSON()">Backup JSON</button>
     </div>
@@ -927,7 +926,8 @@
 
   // STATE
   let resultsData = JSON.parse(localStorage.getItem("dt_comp_results_2627") || "[]");
-  let scriptUrl = localStorage.getItem("dt_apps_script_url") || "";
+  const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwRem8I41YKjYBGqM5TTMzfcokcqHWjJ4uUcPEUdO4mtkiocLwwbNg-aMq8rTp79IUu/exec";
+  let scriptUrl = DEFAULT_SCRIPT_URL;
   let editingId = null;
 
   // INIT
